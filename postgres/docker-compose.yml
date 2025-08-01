@@ -1,0 +1,18 @@
+version: '2'
+
+services:
+  db: 
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: postgres
+    ports:
+     - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d
+      - ./config/postgresql.conf:/etc/postgresql/postgresql.conf
+      - ./config/pb_hba.conf:/etc/postgresql/ph_hba.conf
+    command: postgres -c config_file=/etc/postgresql/postgresql.conf
