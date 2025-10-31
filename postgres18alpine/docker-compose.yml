@@ -1,9 +1,8 @@
 services:
   db: 
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: postgres18alpine
+    image: postgres:18-alpine
+    container_name: postgres-18-alpine
+    hostname: postgres-18-alpine
     ports:
      - "5418:5432"
     environment:
