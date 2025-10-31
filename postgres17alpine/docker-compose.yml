@@ -3,9 +3,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: postgres
+    container_name: postgres17alpine
     ports:
-     - "5432:5432"
+     - "5417:5432"
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
