@@ -1,0 +1,15 @@
+services:
+  db: 
+    image: postgres:19beta2-alpine
+    container_name: postgres-19-alpine
+    hostname: postgres-19-alpine
+    ports:
+     - "5419:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d
+      - ./config/postgresql.conf:/etc/postgresql/postgresql.conf
+      - ./config/pb_hba.conf:/etc/postgresql/ph_hba.conf
+    command: postgres -c config_file=/etc/postgresql/postgresql.conf
