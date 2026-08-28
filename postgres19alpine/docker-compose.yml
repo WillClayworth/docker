@@ -1,6 +1,6 @@
 services:
   db: 
-    image: postgres:19beta2-alpine
+    image: postgres:19beta3-alpine
     container_name: postgres-19-alpine
     hostname: postgres-19-alpine
     ports:
