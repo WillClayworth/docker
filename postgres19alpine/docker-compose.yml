@@ -11,5 +11,5 @@ services:
     volumes:
       - ./init:/docker-entrypoint-initdb.d
       - ./config/postgresql.conf:/etc/postgresql/postgresql.conf
-      - ./config/pb_hba.conf:/etc/postgresql/ph_hba.conf
+      - ./config/pg_hba.conf:/etc/postgresql/pg_hba.conf
     command: postgres -c config_file=/etc/postgresql/postgresql.conf
