@@ -1,0 +1,15 @@
+services:
+  db: 
+    image: postgres:15-alpine
+    container_name: postgres-15-alpine
+    hostname: postgres-15-alpine
+    ports:
+     - "5415:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d
+      - ./config/postgresql.conf:/etc/postgresql/postgresql.conf
+      - ./config/pg_hba.conf:/etc/postgresql/pg_hba.conf
+    command: postgres -c config_file=/etc/postgresql/postgresql.conf
